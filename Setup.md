@@ -68,3 +68,25 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+
+## Misskey側での設定
+Misskeyでコントロールパネルを開き、オブジェクトストレージの設定に移動します。  
+移動後、以下の内容で設定します。 (山カッコの中の値は適時変更してください)  
+
+| Name | Value | Example |
+| ---- | ----- | ------- |
+| BaseURL | `https://<domain>/<bucket>` | `https://media.example.com/static` |
+| Bucket | `<bucket>` | `static` |
+| Prefix | `<prefix>` | `misskey` |
+| Endpoint | `<IP>:<port>` | `192.168.0.1:3010` |
+| Region | `auto` |
+| AccessKey | `<accessKey>` | `hogehoge` |
+| SecretKey | `<secretKey>` | `fugafuga` |
+| SSLを使用する | オフ |
+| Proxyを利用する | オフ |
+| アップロード時に'publc-read'を設定する | オフ |
+| s3ForcePathStyle | オン |
+  
+- bucket名は任意です
+- `Endpoint`のIPはofuton-rsがセットアップされているサーバーのIPを指定してください
+- `port` `accessKey` `secretKey` はconfig.tomlから設定できます
